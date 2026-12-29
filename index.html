@@ -555,15 +555,6 @@
     body { background: #fff !important; color: #000 !important; }
     .depoimento .conteudo { filter: none !important; }
   }
-/* popup */
-:host{-webkit-text-size-adjust:100%}
-dialog{position:fixed;inset:0;margin:auto;width:92vw;width:min(92vw,960px);height:82vh;height:min(82dvh,720px);max-width:none;max-height:none;border-radius:16px;overflow:hidden}
-dialog[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
-main{-webkit-overflow-scrolling:touch}
-button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(max-width:600px){dialog{width:calc(100vw - 20px);height:86vh;height:86dvh}header b{display:none}main{padding:14px}}
-@media(min-width:601px) and (max-width:1366px) and (min-height:501px){dialog{width:86vw;height:80vh;height:80dvh}}
-@media(max-height:500px){dialog{height:94vh;height:94dvh;width:min(94vw,900px)}footer{display:none}header,main{padding-block:4px}h2{font-size:24px;margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -998,49 +989,40 @@ if (!M[view]) view = 'inicio';
 const host = document.createElement('div');
 const R = host.attachShadow({mode:'open'});
 R.innerHTML = `<style>
-*{box-sizing:border-box;margin:0;font:inherit}
-:host{font:15px/1.5 system-ui,sans-serif;color:#F1F2ED}
-.open{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));z-index:1001;background:#08090B;color:#D9FF57;border:1px solid #D9FF57;padding:12px 14px;font:700 13px ui-monospace,monospace;cursor:pointer}
-dialog{width:min(960px,100%);height:min(680px,100%);max-width:100%;max-height:100%;margin:auto;padding:0;background:#08090B;color:#F1F2ED;border:1px solid #292D35}
-dialog[open]{display:grid;grid-template-rows:auto auto 1fr auto}
-dialog::backdrop{background:#000c}
-header,footer{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#101216;font:12px ui-monospace,monospace}
-header input{flex:1;min-width:0;background:#08090B;border:1px solid #292D35;color:inherit;padding:8px;font-size:16px}
-nav{display:flex;overflow-x:auto;border-block:1px solid #292D35}
-button{background:none;border:0;color:inherit;cursor:pointer;min-height:40px;padding:6px 12px}
-nav button{white-space:nowrap;color:#9297A1}
-nav [aria-current=page],.on{color:#08090B;background:#D9FF57}
-main{overflow:auto;padding:20px;overscroll-behavior:contain}
-h2{font:800 clamp(28px,7vw,52px)/1 system-ui;letter-spacing:-.03em;margin-bottom:16px}
-article{display:flex;gap:12px;justify-content:space-between;border-top:1px solid #292D35;padding:12px 0}
-article small,p.m,footer{color:#9297A1}
-a{color:#D9FF57}
-.fav{color:#FF4F9A;font-size:20px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.row button{border:1px solid #292D35}
-canvas{width:100%;height:140px;background:#101216;border:1px solid #292D35}
-input[type=range]{width:100%;accent-color:#D9FF57}
-:focus-visible{outline:2px solid #FF4F9A;outline-offset:-2px}
-/* vidro */
-:host{font-family:Futura,'Century Gothic','Avenir Next','Segoe UI',sans-serif;color:#F5F5F5}
-.open,dialog,header,footer,nav,article,main h2+div+article{-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
-.open{background:#08090Cb3;color:#F5F5F5;border:1px solid #ffffff2e;border-radius:8px;letter-spacing:2px}
-.open::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#39FF88;box-shadow:0 0 8px #39FF88}
-dialog{border:1px solid #ffffff2e;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff29;background:radial-gradient(45% 40% at 12% 18%,#4a35a0b3,transparent),radial-gradient(40% 45% at 90% 55%,#a3265f80,transparent),radial-gradient(50% 35% at 30% 95%,#0d7a6480,transparent),#08090Cd9}
-dialog::backdrop{background:#08090C99;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-header,footer{background:#ffffff0f;letter-spacing:2px}
-nav{background:#ffffff0a;border-color:#ffffff1f}
-header input{background:#ffffff12;border-color:#ffffff2e;border-radius:6px}
-nav button{font-size:11px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid transparent}
-nav [aria-current=page]{background:none;color:#F5F5F5;border-color:#39FF88}
-.on{background:#ffffff24;color:#F5F5F5;box-shadow:inset 0 -1px #39FF88}
-h2{font-weight:500;letter-spacing:0}
-article{background:#ffffff12;border:1px solid #ffffff2e;border-radius:8px;padding:16px;margin-bottom:10px;box-shadow:inset 0 1px 0 #ffffff1f;transition:transform .3s}
-article:hover{transform:translateY(-2px)}
-.row button,canvas{background:#ffffff0f;border-color:#ffffff2e;border-radius:6px}
-a{color:#F5F5F5;text-decoration-color:#FF4D91}
-input[type=range]{accent-color:#39FF88}
-@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+*{box-sizing:border-box;margin:0;font:inherit;color:inherit}
+:host{--t:#f2f2f0;--m:#a3a5a8;--p:rgba(20,21,23,.72);--s:rgba(255,255,255,.045);--l:rgba(255,255,255,.11);--a:#4ade80;font:300 15px/1.65 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--t);-webkit-text-size-adjust:100%}
+:host(.light){--t:#1b1c1e;--m:#5d6066;--p:rgba(252,252,250,.76);--s:rgba(255,255,255,.55);--l:rgba(0,0,0,.09);--a:#15803d}
+button{background:none;border:0;cursor:pointer;min-height:44px;padding:6px 14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.open,dialog{background:var(--p);border:1px solid var(--l);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.open{position:fixed;z-index:1001;left:calc(16px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));border-radius:30px;padding:0 20px;font-size:11px;letter-spacing:3px}
+dialog{position:fixed;inset:0;margin:auto;padding:0;color:var(--t);width:92vw;width:min(92vw,760px);height:82vh;height:min(82dvh,640px);max-width:none;max-height:none;border-radius:24px;overflow:hidden}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+dialog::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px 6px}
+header b{font-size:11px;font-weight:500;letter-spacing:5px}
+header input{flex:1;min-width:0;background:var(--s);border:1px solid var(--l);border-radius:30px;padding:8px 16px;font-size:16px}
+header button,footer{color:var(--m);font-size:12px}
+nav{display:flex;overflow-x:auto;padding:0 8px;border-bottom:1px solid var(--l);scrollbar-width:none}
+nav button{white-space:nowrap;font-size:12px;letter-spacing:1px;color:var(--m);border-bottom:1px solid transparent}
+nav [aria-current=page]{color:var(--t);border-color:var(--a)}
+main{overflow:auto;padding:30px clamp(18px,6vw,56px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+h2{font-size:clamp(24px,4.5vw,34px);font-weight:200;line-height:1.25;letter-spacing:-.01em;margin-bottom:8px}
+.lead{color:var(--m);max-width:48ch;margin-bottom:22px}
+article{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid var(--l)}
+article b{font-weight:500}
+article small,.m{color:var(--m)}
+a{text-underline-offset:4px;text-decoration-color:var(--a)}
+.fav{color:var(--a);font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.row button{border:1px solid var(--l);border-radius:30px;font-size:13px;background:var(--s)}
+.row button.on,.row button:hover{border-color:var(--a)}
+.say{background:var(--s);border:1px solid var(--l);border-radius:18px;padding:20px;margin-bottom:22px;min-height:92px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+canvas{width:100%;height:120px;margin-bottom:14px;background:var(--s);border:1px solid var(--l);border-radius:18px}
+input[type=range]{width:100%;accent-color:var(--a)}
+footer{padding:10px 20px;border-top:1px solid var(--l);letter-spacing:1px}
+:focus-visible{outline:1px solid var(--a);outline-offset:2px}
+@media(max-width:600px){dialog{width:calc(100vw - 20px);height:86vh;height:86dvh}header b{display:none}}
+@media(max-height:500px){dialog{height:94vh;height:94dvh}footer{display:none}main{padding-block:12px}}
 </style>
 <button class="open">MOSCHIAT OS</button>
 <dialog aria-label="MOSCHIAT OS">
@@ -1050,23 +1032,29 @@ input[type=range]{accent-color:#39FF88}
 <footer><span id="clock"></span></footer>
 </dialog>`;
 document.body.append(host);
+const theme=()=>host.classList.toggle('light',document.body.classList.contains('light'));
+theme(); new MutationObserver(theme).observe(document.body,{attributes:true,attributeFilter:['class']});
 const $ = s => R.querySelector(s), dlg = $('dialog'), main = $('main'), q = $('input');
 const norm = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
-const item = ([id,,t,d,c,s,u]) => `<article><div><b>${t}</b><br>${d}<br><small>${c}, ${s}</small>${u?` <a href="${u}" target="_blank" rel="noopener noreferrer">Abrir site</a>`:''}</div><button class="fav" data-fav="${id}" aria-pressed="${favs.includes(id)}" aria-label="Favoritar ${t}">${favs.includes(id)?'★':'☆'}</button></article>`;
+const item = ([id,,t,d,c,s,u]) => `<article><div><b>${t}</b><br>${d}<br><small>${s==='exemplo'?c:c+', '+s}</small>${u?` <a href="${u}" target="_blank" rel="noopener noreferrer">Abrir site</a>`:''}</div><button class="fav" data-fav="${id}" aria-pressed="${favs.includes(id)}" aria-label="Favoritar ${t}">${favs.includes(id)?'★':'☆'}</button></article>`;
 function list(items){
   const cats = [...new Set(items.map(i=>i[4]))];
   const shown = items.filter(i=>!cat||i[4]===cat);
   return `<div class="row">${['',...cats].map(c=>`<button data-cat="${c}" class="${c===cat?'on':''}" aria-pressed="${c===cat}">${c||'Tudo'}</button>`).join('')}</div>${shown.map(item).join('')}`;
 }
+const W={Fotografia:'Olhar, esperar a luz e escolher o que fica fora do quadro.','Audiovisual':'Imagem e som contando a mesma história, no ritmo certo.','Música':'Um beat começa com uma ideia e uma repetição que vale a pena.','Bem-estar':'Pausa, cuidado e atenção ao próprio ritmo.',Design:'Tirar o excesso até sobrar o que comunica.'};
+const IDEAS=['Grave um som da sua rua e imagine um beat com ele.','Fotografe três texturas perto de você.','Descreva uma música usando só cores.','Desenhe um ícone com apenas duas formas.','Escolha um BPM e marque o ritmo no Sound Lab.'];
+let idea=0;
+const talk=()=>`<div class="row">${Object.keys(W).map(k=>`<button data-word="${k}">${k}</button>`).join('')}<button data-idea>Me dê uma ideia</button></div><p class="say" aria-live="polite">Toque numa palavra para ler.</p>`;
 const views = {
-  inicio: () => { const f = D.filter(i=>favs.includes(i[0])); return `<h2>Ideas become experiments.</h2><p class="m">Toque um som, explore o mapa ou busque um assunto.</p><div class="row"><button data-go="som">Tocar um sub-bass</button><button data-go="projetos">Ver projetos</button></div>${f.length?'<p>Seus favoritos</p>'+f.map(item).join(''):'<p class="m">Marque itens com ☆ para vê-los aqui.</p>'}`; },
-  som: () => `<h2>Sound Lab</h2><canvas width="600" height="140" aria-label="Forma de onda"></canvas><label>Frequência: <output id="hz">55</output> Hz<input type="range" id="freq" min="30" max="220" value="55"></label><div class="row"><button id="play">Tocar tom</button><button id="tap">Marcar BPM</button><output id="bpm" aria-live="polite">Toque no ritmo</output></div><p class="m">Alto-falantes de celular quase não reproduzem sub-bass; use fones em volume baixo.</p>`,
-  radar: () => '<h2>AI Radar</h2>'+list(D.filter(i=>i[1]==='radar')),
-  visual: () => '<h2>Visual Lab</h2>'+list(D.filter(i=>i[1]==='visual')),
-  projetos: () => '<h2>Projetos</h2>'+list(D.filter(i=>i[1]==='projetos')),
-  mapa: () => `<h2>Mapa</h2><p class="m">Escolha um assunto para ver as conexões.</p><div class="row">${Object.keys(MAP).map(k=>`<button data-node="${k}">${k}</button>`).join('')}</div>`,
-  sobre: () => '<h2>Sobre</h2><p>MOSCHIAT é um laboratório criativo independente: música, design, código e inteligência artificial, aprendidos fazendo.</p>'
+  inicio: () => { const f = D.filter(i=>favs.includes(i[0])); return `<h2>Ideias viram experimentos.</h2>${talk()}<p class="m">Toque um som, explore o mapa ou busque um assunto.</p><div class="row"><button data-go="som">Tocar um sub-bass</button><button data-go="projetos">Ver projetos</button></div>${f.length?'<p>Seus favoritos</p>'+f.map(item).join(''):'<p class="m">Marque itens com ☆ para vê-los aqui.</p>'}`; },
+  som: () => `<h2>Sound Lab</h2><p class="lead">Um espaço para ouvir frequências e encontrar o seu tempo.</p><canvas width="600" height="140" aria-label="Forma de onda"></canvas><label>Frequência: <output id="hz">55</output> Hz<input type="range" id="freq" min="30" max="220" value="55"></label><div class="row"><button id="play">Tocar tom</button><button id="tap">Marcar BPM</button><output id="bpm" aria-live="polite">Toque no ritmo</output></div><p class="m">Alto-falantes de celular quase não reproduzem sub-bass; use fones em volume baixo.</p>`,
+  radar: () => '<h2>AI Radar</h2><p class="lead">Ferramentas que ajudam uma ideia a sair do papel.</p>'+list(D.filter(i=>i[1]==='radar')),
+  visual: () => '<h2>Visual Lab</h2><p class="lead">Forma, luz e composição em estudo.</p>'+list(D.filter(i=>i[1]==='visual')),
+  projetos: () => '<h2>Projetos</h2><p class="lead">O que está em construção e o que ainda é ideia.</p>'+list(D.filter(i=>i[1]==='projetos')),
+  mapa: () => `<h2>Mapa</h2><p class="lead">Os assuntos se cruzam. Siga as ligações.</p><p class="m">Escolha um assunto para ver as conexões.</p><div class="row">${Object.keys(MAP).map(k=>`<button data-node="${k}">${k}</button>`).join('')}</div>`,
+  sobre: () => '<h2>Sobre</h2><p class="lead">Criar, testar, ajustar e aprender com o processo.</p><p>MOSCHIAT é um laboratório criativo independente: música, design, código e inteligência artificial, aprendidos fazendo.</p>'+talk()
 };
 function stop(){ cancelAnimationFrame(raf); if(osc){osc.stop();osc=null} }
 function render(){
@@ -1087,7 +1075,7 @@ function play(btn){
   osc.frequency.value=$('#freq').value; gain.gain.value=.15;
   osc.connect(gain).connect(an).connect(ctx.destination); osc.start(); btn.textContent='Parar tom';
   const c=$('canvas').getContext('2d'), data=new Uint8Array(an.fftSize);
-  (function draw(){an.getByteTimeDomainData(data);c.clearRect(0,0,600,140);c.strokeStyle='#39FF88';c.lineWidth=2;c.beginPath();
+  (function draw(){an.getByteTimeDomainData(data);c.clearRect(0,0,600,140);c.strokeStyle='#4ade80';c.lineWidth=1.2;c.beginPath();
     for(let x=0;x<600;x++)c.lineTo(x,70+(data[x*3]-128)*2.5);c.stroke();raf=requestAnimationFrame(draw)})();
 }
 R.addEventListener('click',e=>{
@@ -1095,6 +1083,8 @@ R.addEventListener('click',e=>{
   if(b.matches('.open'))open();
   else if('close' in d)dlg.close();
   else if(d.go)go(d.go);
+  else if(d.word){$('.say').textContent=W[d.word];R.querySelectorAll('[data-word]').forEach(n=>n.classList.toggle('on',n===b))}
+  else if('idea' in d)$('.say').textContent=IDEAS[idea++%IDEAS.length];
   else if('clear' in d){q.value='';render();q.focus()}
   else if('cat' in d){cat=d.cat;render()}
   else if(d.fav){favs=favs.includes(d.fav)?favs.filter(x=>x!==d.fav):[...favs,d.fav];store.set('fav',favs);const y=main.scrollTop;render();main.scrollTop=y}
